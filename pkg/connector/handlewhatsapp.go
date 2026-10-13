@@ -425,7 +425,11 @@ func (wa *WhatsAppClient) handleWAMessage(ctx context.Context, evt *events.Messa
 		return wa.UserLogin.QueueRemoteEvent(&WANowDecryptableMessage{WAMessageEvent: wrappedEvt}).Success
 	}
 
-	return wa.UserLogin.QueueRemoteEvent(wrappedEvt).Success
+	res := wa.UserLogin.QueueRemoteEvent(wrappedEvt)
+	if res.Success { // fork: see forkextras.go
+		wa.forkHandleLinks(evt, evt.Message)
+	}
+	return res.Success
 }
 
 func makeHDMediaReplacementEdit(message *waE2E.Message, parentKey *waCommon.MessageKey) (*waE2E.ProtocolMessage, bool) {
