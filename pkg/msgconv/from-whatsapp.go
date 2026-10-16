@@ -326,6 +326,7 @@ func (mc *MessageConverter) ToMatrix(
 	mc.cutOffLongMessage(part.Content)
 	logOversizedPart(ctx, part)
 
+	forkCapConverted(ctx, cm) // fork: see forksize.go
 	return cm
 }
 
